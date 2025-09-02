@@ -1,0 +1,90 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarsCRUD</title>
+    <link rel="stylesheet" href="{% static "main.css" %}">
+    
+</head>
+<body>
+
+    <h1> Cars </h1>
+
+    <form action="{% url "create_car" %}" method="post">
+            {% csrf_token %}
+        <label for="name"> Enter the name </label>
+        <input type="text" name="name">
+
+        <br>
+        <label for="Amount"> Enter Amount</label>
+        <input type="number" name="Amount">
+        <br>
+        <label for="car_ready"> Care ready ? </label>
+         <input type="checkbox"  value = "True" name="car_ready"> 
+         
+        <br>
+      
+        <label for="DateTimeField"> Date</label>
+        <input  type="date" name="DateTimeField">
+
+        {% comment %} name = models.CharField()
+        Amount = models.IntegerField()
+        car_ready = models.BooleanField(default=False)
+        created_at = models.DateTimeField(auto_now=True)
+        DateTimeField = models.DateTimeField() {% endcomment %}
+        <br>
+        <button type="submit">Save</button>
+    </form>
+    
+    {% for  car in  cars %}
+    
+    <div> <h2>Car Name</h2> {{car.name}}</div>
+    <div> <h3>Car Amount</h3> {{car.Amount}}</div>
+    <div> <h3>Is car Ready? </h3> {{car.car_ready}}</div>
+    <div> <h3>Car Date</h3> {{car.DateTimeField}}</div>
+    <br>
+    
+    <h2>Update</h2>
+    <form action="{% url "update_car" car.id %}" method="post">
+        {% csrf_token %}
+    <label for="name"> Enter the name </label>
+    <input type="text" name="name" value= {{car.name}}>
+
+    <br>
+    <label for="Amount"> Enter Amount</label>
+    <input type="number" name="Amount" value= {{car.Amount}}>
+    <br>
+    <label for="car_ready"> Care ready ? </label>
+     <input type="text"  value = "True" name="car_ready"  value = {{car.car_ready}}> 
+     
+    <br>
+  
+    <label for="DateTimeField"> Date</label>
+    <input  type="date" name="DateTimeField" value = {{car.DateTimeField }} format='%Y-%m-%d'>
+
+    {% comment %} name = models.CharField()
+    Amount = models.IntegerField()
+    car_ready = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now=True)
+    DateTimeField = models.DateTimeField() {% endcomment %}
+    <br>
+    <button type="submit">Save</button>
+</form>
+
+
+<br>
+    
+    <form action=" {% url "delete_car" car.id %}" method="POST">
+        {% csrf_token %}
+        <button>Delete</button>
+    </form>
+    <br>
+    <br>
+
+    {% empty %}
+        <h1>No car yet</h1>
+    {% endfor %}
+</body>
+</html>
